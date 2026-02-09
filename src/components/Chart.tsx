@@ -1,4 +1,4 @@
-import type { Metric } from "./App";
+import type { Metric } from "../App";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { Box, Text } from "@chakra-ui/react";
 
@@ -6,10 +6,11 @@ type ChartProps = {
         weatherData: any;
         metric: Metric;
         unit: string;
+        windUnit: string;
     };
 
 
-export default function Chart({weatherData, metric, unit}:ChartProps ){
+export default function Chart({weatherData, metric, unit, windUnit}:ChartProps ){
     
     //データの変換
   const formatWeatherData = (jsonData:any, metric:Metric) => {
@@ -39,7 +40,15 @@ export default function Chart({weatherData, metric, unit}:ChartProps ){
   windspeed_10m: '風速',
   temperature_2m_max: '最高気温',
   temperature_2m_min: '最低気温'
-};
+  };
+ 
+  const getUnit = () => {
+    if(metric == 'precipitation')return 'mm';
+    else if(metric == 'windspeed_10m')return windUnit;
+    else{return unit};
+  }
+  const currentUnit=getUnit();
+  console.log(currentUnit);
     
     return(
           <Box position="relative" w="full" h="420px" mt={4}>
@@ -51,13 +60,13 @@ export default function Chart({weatherData, metric, unit}:ChartProps ){
               color="whiteAlpha.600"
               fontWeight="bold"
             >
-              ({unit})
+              {currentUnit}
             </Text>
             <ResponsiveContainer>
               <LineChart data={formatWeatherData(weatherData, metric)}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="time" tickFormatter={formatXAxis} />
-              <YAxis />
+              <YAxis/>
               <Tooltip />
               <Legend/>
               <Line name={metricNames[metric]} type="monotone" dataKey="value" stroke="#8884d8" />

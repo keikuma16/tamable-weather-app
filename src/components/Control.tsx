@@ -1,6 +1,6 @@
 
-import type { Metric,Period } from "./App";
-import { cities } from "./App";
+import type { Metric,Period } from "../App";
+import { cities } from "../App";
 import { Flex, Text, Button, Grid, GridItem, Box } from "@chakra-ui/react"
 
 type ControlProps = {
@@ -12,6 +12,8 @@ type ControlProps = {
     setMetric: (m: Metric) => void;
     unit: string;
     setUnit:(u: string) => void;
+    windUnit: string;
+    setWindUnit:(u: string) => void;
 }
 
 const selectStyle = {
@@ -30,7 +32,7 @@ const selectStyle = {
   }
 }
 
-export default function Control({ period, setPeriod, city, setCity, metric, setMetric, unit, setUnit }: ControlProps){
+export default function Control({ period, setPeriod, city, setCity, metric, setMetric, unit, setUnit, windUnit, setWindUnit }: ControlProps){
     return(
         <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }} gap={6}>    
             {/* 都市の選択 */}
@@ -85,7 +87,7 @@ export default function Control({ period, setPeriod, city, setCity, metric, setM
                 </Flex>
             </GridItem>
         {/* 単位の選択 */}
-        {(metric.includes('temperature'))&&(
+            {(metric.includes('temperature'))&&(
             <GridItem>
                 <Text fontSize="sm" fontWeight="bold" mb={3} color="whiteAlpha.800">
                     🌡️ 単位
@@ -108,8 +110,28 @@ export default function Control({ period, setPeriod, city, setCity, metric, setM
                     </Button>
                 </Flex>   
             </GridItem>
-        )}
-            
+            )}
+            {/* 風速単位の選択 */}
+            {metric === 'windspeed_10m' && (
+            <GridItem>
+                <Text fontSize="sm" fontWeight="bold" mb={3} color="whiteAlpha.800">                        💨 風速単位
+                </Text>
+                <Flex bg="blackAlpha.400" p={1} borderRadius="lg">
+                    <Button flex={1} size="sm" variant="ghost"
+                            bg={windUnit === 'm/s' ? "blue.600" : "transparent"}
+                            color="white"
+                            onClick={() => setWindUnit('m/s')}>
+                        m/s
+                    </Button>
+                    <Button flex={1} size="sm" variant="ghost"
+                            bg={windUnit === 'km/h' ? "blue.600" : "transparent"}
+                            color="white"
+                            onClick={() => setWindUnit('km/h')}>
+                        km/h
+                    </Button>
+                </Flex>
+            </GridItem>
+            )}
         </Grid>
     )
 }
